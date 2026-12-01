@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;sha256-SILaiJFLyAxMmcyTzd7Y8G+uKC7kCieKxynQysyzllo=&#39;; style-src &#39;sha256-VYaHU1FECrsEO53GDLjePASlAwGeZMUyl7nT6KkKbTk=&#39;; img-src data:; connect-src https://phantom-linux.tail60556a.ts.net:8443; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta name="referrer" content="no-referrer">
+<title>Readwell for testers</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --bg:#eceae4; --ink:#1a1a18; --soft:#5e5b53; --line:#d6d1c5; --card:#ffffff; --accent:#2457a6; --accent-ink:#ffffff; --tag:#f0ede6; --bad:#a3271c; --good:#1d6b3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121311; --ink:#ecebe5; --soft:#a7a49a; --line:#35362f; --card:#1c1d1a; --accent:#7fb0f5; --accent-ink:#0d1a2e; --tag:#262722; --bad:#f19a8f; --good:#86d4a1; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+.page { background: var(--card); border: 1px solid var(--line); padding: 28px 24px 34px; }
+h1 { font-size: 1.9rem; margin: 0; letter-spacing: -.01em; }
+.ver { display: inline-block; background: var(--tag); padding: 3px 8px; font-size: .85rem; font-weight: 400; margin-left: 6px; vertical-align: 6px; letter-spacing: 0; }
+.sub { color: var(--soft); margin: 4px 0 22px; }
+.phone { display: none; background: var(--tag); padding: 10px 12px; margin: 0 0 18px; }
+@media (max-width: 600px) { .phone { display: block; } .page { padding: 22px 16px 28px; } h1 { font-size: 1.6rem; } }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.box { border: 1px solid var(--line); padding: 18px; min-width: 0; }
+.box h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.who { color: var(--soft); font-size: .88rem; margin: 0 0 14px; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 12px 18px; font: inherit; font-weight: 700; text-decoration: none; border: 2px solid var(--accent); cursor: pointer; }
+.btn.ghost { background: none; color: var(--accent); }
+.btn:disabled { opacity: .6; cursor: progress; }
+a, .btn { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.small { font-size: .88rem; color: var(--soft); }
+ol { padding-left: 22px; margin: 10px 0; }
+li { margin: 7px 0; }
+code { font: .86em ui-monospace, Menlo, monospace; background: var(--tag); padding: 1px 5px; overflow-wrap: anywhere; }
+.updates { margin-top: 12px; padding: 10px 12px; background: var(--tag); font-size: .92rem; }
+.section { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 16px; }
+.section h2 { font-size: 1.1rem; margin: 0 0 6px; }
+.section ul { padding-left: 22px; margin: 6px 0; }
+dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 22px 22px 18px; }
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+dialog h2 { font-size: 1.15rem; margin: 0 0 12px; }
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+textarea, input { width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); padding: 8px 10px; }
+textarea { min-height: 140px; resize: vertical; }
+.count { min-height: 1.2em; margin: 4px 0 0; text-align: right; }
+.sends { margin: 14px 0 0; }
+.tick { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; }
+.tick input { width: auto; flex: none; margin: 5px 0 0; padding: 0; }
+.tick input:disabled + span { color: var(--soft); }
+.incl p { margin: 4px 0 0 26px; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.status { min-height: 1.4em; margin: 12px 0 0; }
+.status.bad { color: var(--bad); }
+.status.good { color: var(--good); }
+</style>
+</head>
+<body>
+<main>
+<div class="page">
+<h1>Readwell <span class="ver">alpha 0.1.12 · 1 Dec 2026</span></h1>
+<p class="sub">Readwell reads web pages aloud and highlights each word as it goes. Thank you for testing it. This page always has the newest version.</p>
+<p class="phone">Readwell runs in a computer's browser. Open this page on your computer to install it.</p>
+
+<div class="cols" id="cols">
+<section class="box" id="firefox" aria-labelledby="firefox-title">
+<h2 id="firefox-title">Firefox or Zen</h2>
+<p class="who">One click. After that, Readwell updates itself.</p>
+<a class="btn" id="firefox-get" href="readwell-0.1.12-signed.xpi">Add Readwell to Firefox</a>
+<p class="small">Firefox asks twice: press <b>Continue to Installation</b>, then <b>Add</b>. The Welcome to Readwell tab opens when it is done. (1.7 MB)</p>
+<div class="updates"><b>Updates:</b> automatic. Firefox checks once a day and installs new versions by itself. Your settings and voices stay.</div>
+</section>
+
+<section class="box" id="chrome" aria-labelledby="chrome-title">
+<h2 id="chrome-title">Chrome</h2>
+<p class="who">Four steps, once. Chrome only installs extensions from its store by itself, so this takes a minute.</p>
+<p class="small">Already have Readwell from a file we sent you? Remove it first: open <code>chrome://extensions</code> and press <b>Remove</b> on its card. Your voice and settings start fresh this one time.</p>
+<a class="btn" id="chrome-get" href="readwell-0.1.12-chrome.zip" download>Download Readwell for Chrome</a>
+<p class="small">readwell-0.1.12-chrome.zip, 1.7 MB</p>
+<ol>
+<li><b>Unzip it.</b> Windows: right-click the file, <b>Extract All</b>. Mac: double-click it. Name the folder <code>Readwell</code> and move it to Documents. It must stay there.</li>
+<li><b>Open</b> <code>chrome://extensions</code> in a new tab and turn on <b>Developer mode</b> (top right). Leave it on: Chrome turns Readwell off without it.</li>
+<li><b>Click Load unpacked</b> and pick the <code>Readwell</code> folder.</li>
+<li><b>Pin it:</b> click the puzzle piece on the toolbar, then the pin next to Readwell.</li>
+</ol>
+<div class="updates"><b>Updates:</b> Readwell tells you in its menu when a new version is out. Download it here and do step 1 again: unzip it, name the folder <code>Readwell</code> and move it to Documents, choosing <b>Replace</b> when asked. Then press <b>Reload Readwell</b> in that message. Same place, so your settings stay.</div>
+</section>
+</div>
+
+<section class="section" aria-labelledby="new-title">
+<h2 id="new-title">What's new in 0.1.12</h2>
+<ul>
+<li>Signing in to or out of a Readwell server never hangs. If the server cannot be reached, Settings says &quot;Couldn&#39;t reach a Readwell server&quot; within 15 seconds. Signing out shows &quot;Signing out...&quot; and finishes within about 10 seconds.</li>
+<li>Settings: if Readwell cannot check whether this browser is signed in to a server, it says so and asks you to reload the page, instead of showing a sign-in form.</li>
+<li>Share website names (off unless you turn it on): a usage count carries a website&#39;s name only if the switch, and in Firefox the browsing activity permission, was on both when the count was made and when it is sent. A reading started while it was off stays without names.</li>
+<li>Turning website names off now takes effect at once, from any page and even with no Readwell page open: by the switch, by turning Share telemetry off, or by unticking browsing activity in Firefox. Counts still waiting to be sent go without names.</li>
+<li>Send feedback: whether your copy&#39;s random number is offered is decided when you press Send feedback, and the tester page&#39;s 15 minutes count from that press.</li>
+<li>The Play button on paragraphs no longer flashes for a moment on a site where you turned it off.</li>
+<li>Google Docs: while Readwell waits to see whether a Doc&#39;s last page grows, the play button says Continue reading.</li>
+</ul>
+</section>
+
+<section class="section" aria-labelledby="feedback-title">
+<h2 id="feedback-title">Tell us what you think</h2>
+<p>Something broke, sounded odd or got in your way? A sentence and the website's name is plenty.</p>
+<button type="button" class="btn ghost" id="feedback-open">Send feedback</button>
+<p class="small">If you are happy to, turn on <b>Share website names</b> in Readwell's settings: from then on it tells us which sites read badly, only the site's name.</p>
+</section>
+
+<section class="section" aria-labelledby="shares-title">
+<h2 id="shares-title">What Readwell shares</h2>
+<p class="small">The text of a page goes only to the voice service that reads it. Readwell also sends anonymous usage counts (such as how long you listened, which voice and which settings you change; never the text, and never the website's name unless you turn on <b>Share website names</b>, which is off until you do). Turn the counts off any time in Readwell's settings under <b>Share telemetry</b>. Feedback sent from Readwell's menu can carry your copy's random number, if Share telemetry was on when you pressed Send feedback and for 15 minutes from then, unless you untick <b>Include this copy's random number</b> in the form or leave a name or email for a reply. It links the message to that copy's usage counts, not to a name or email; if your message says who you are, we will know whose counts they are. Once a day your copy also checks this page for a newer version; nothing about you is sent with that check.</p>
+</section>
+</div>
+</main>
+
+<dialog id="feedback" aria-labelledby="feedback-dialog-title">
+<form id="feedback-form" data-endpoint="https://phantom-linux.tail60556a.ts.net:8443/v1/feedback" novalidate>
+<h2 id="feedback-dialog-title">Send feedback</h2>
+<label for="feedback-message">What happened, or what would you change?</label>
+<textarea id="feedback-message" name="message" required aria-describedby="feedback-count"></textarea>
+<p class="small count" id="feedback-count" aria-live="polite"></p>
+<label for="feedback-contact">Your name or email, if you would like a reply</label>
+<input id="feedback-contact" name="contact" maxlength="200" autocomplete="email">
+<div class="incl" id="feedback-number" hidden>
+<label class="tick"><input type="checkbox" id="feedback-include" checked aria-describedby="feedback-include-why"><span>Include this copy's random number</span></label>
+<p class="small" id="feedback-include-why"></p>
+</div>
+<p class="small sends" id="feedback-sends"></p>
+<div class="acts">
+<button type="submit" class="btn" id="feedback-send">Send</button>
+<button type="button" class="btn ghost" id="feedback-close">Close</button>
+</div>
+<p class="status" id="feedback-status" role="status" aria-live="polite"></p>
+</form>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+  var ua = navigator.userAgent;
+  var isFirefox = /Firefox\//.test(ua);
+  // The visitor's own browser first, in reading and keyboard order too.
+  if (!isFirefox) document.getElementById("cols").prepend(document.getElementById("chrome"));
+
+  var form = document.getElementById("feedback-form");
+  if (!form) return;
+  var dialog = document.getElementById("feedback");
+  var opener = document.getElementById("feedback-open");
+  var message = document.getElementById("feedback-message");
+  var contact = document.getElementById("feedback-contact");
+  var count = document.getElementById("feedback-count");
+  var send = document.getElementById("feedback-send");
+  var status = document.getElementById("feedback-status");
+  var include = document.getElementById("feedback-include");
+  var wanted = true; // the tester's own tick, kept while a contact box with text holds the box unticked
+  var MAX = 2000;
+
+  var browser = isFirefox ? "firefox" : /Chrome\//.test(ua) && !/Edg\/|OPR\//.test(ua) ? "chrome" : "other";
+  var os = /Android|iPhone|iPad|CrOS/.test(ua) ? "other" : /Windows/.test(ua) ? "windows" : /Mac OS X|Macintosh/.test(ua) ? "mac" : /Linux/.test(ua) ? "linux" : "other";
+  var NAMES = { firefox: "Firefox", chrome: "Chrome", windows: "Windows", mac: "Mac", linux: "Linux", other: "other" };
+  var version = null, installId = null, linkTime = null, lapse = null;
+  var LIFE = 15 * 60 * 1000; // the number is offered for 15 minutes from the moment the menu was pressed (spec 0011, section 1)
+
+  // "#feedback&v=<version>&i=<number>&t=<ms>", as Readwell's Send feedback opens it; each value is kept only in the server's own shape.
+  function readVersion() {
+    if (!/^#feedback(?:&|$)/.test(location.hash)) return false;
+    var got = {};
+    location.hash.slice(1).split("&").forEach(function (part) {
+      var eq = part.indexOf("=");
+      if (eq < 0) return;
+      var v = "";
+      try { v = decodeURIComponent(part.slice(eq + 1)); } catch (err) { v = ""; }
+      got[part.slice(0, eq)] = v;
+    });
+    var v = got.v || "";
+    version = /^\d{1,9}(\.\d{1,9}){2,3}$/.test(v) ? v : null; // the server's own check (spec 0010, section 7)
+    var i = got.i || "";
+    installId = /^[A-Za-z0-9_-]{8,64}$/.test(i) ? i : null; // the copy's anonymous number, the server's own rule (spec 0011, section 1)
+    linkTime = /^\d{1,15}$/.test(got.t || "") ? Number(got.t) : null; // when the menu was pressed; missing or malformed: no number
+    if (linkTime !== null && linkTime > Date.now()) installId = null; // a link from the future never becomes valid later (review round 3, C3)
+    wanted = true;
+    // One timer: when the 15 minutes run out, the box goes and the line stops offering the number.
+    arm();
+    // Removed from the tab's address once the page has finished loading, so an address copied after that, or a reload
+    // after that, carries none of them (review round 1, S2/F8; round 3, N6). Not sooner on purpose: during the load,
+    // Chrome would take the new #feedback as the page's target and move focus to the dialog.
+    if (document.readyState === "complete") clearAddress(); else window.addEventListener("load", clearAddress, { once: true });
+    return true;
+  }
+
+  // Firefox can run the timer while Date.now() still reads the last live ms (30 Nov 2026): then it sets itself again.
+  // One reading of the clock decides both the box and whether to wait again, so they cannot disagree.
+  function arm(now) {
+    clearTimeout(lapse);
+    if (typeof now !== "number") now = Date.now();
+    if (numberLive(now)) lapse = setTimeout(function () { var at = Date.now(); describe(at); arm(at); }, linkTime + LIFE - now + 1);
+  }
+
+  function clearAddress() {
+    if (location.hash !== "#feedback") history.replaceState(null, "", "#feedback");
+  }
+
+  // Whether the number may be offered now: a valid number, from a link no older than 15 minutes and not from the future.
+  function numberLive(now) {
+    var age = linkTime === null ? -1 : (typeof now === "number" ? now : Date.now()) - linkTime; // describe is also a listener: an event is not a time
+    return !!installId && age >= 0 && age <= LIFE;
+  }
+
+  // The tick box and the line under the popup, from the fields and the clock as they are now (spec 0011, section 1,
+  // revised). The only place that decides whether the number goes: Send uses its answer.
+  function describe(now) {
+    var who = !!contact.value.trim();
+    var live = numberLive(now);
+    document.getElementById("feedback-number").hidden = !live;
+    include.disabled = who || !live;
+    include.checked = live && !who && wanted;
+    document.getElementById("feedback-include-why").textContent = who ? "Not sent with a name or email." :
+      "It lets us see this copy's usage counts (how it read, any errors) next to your message. It is not your name, but if your message says who you are, we will know whose counts they are.";
+    document.getElementById("feedback-sends").textContent = "Sent with your message: Readwell " + (version || "version not known") + ", " +
+      (browser === "other" ? "other browser" : NAMES[browser]) + ", " + (os === "other" ? "other system" : NAMES[os]) +
+      (include.checked ? ", and this copy's anonymous number." : ".");
+    return include.checked;
+  }
+
+  // The limit counts the trimmed text's JavaScript length, as the server does; no maxlength, which
+  // counts untrimmed text and silently cuts a paste.
+  function showCount() {
+    var left = MAX - message.value.trim().length;
+    var n = Math.abs(left), chars = n === 1 ? "1 character" : n + " characters";
+    count.textContent = left < 0 ? chars + " over the limit" : left <= 200 ? chars + " left" : "";
+  }
+
+  function say(text, kind) {
+    status.textContent = text;
+    status.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function open() {
+    describe();
+    if (!dialog.open) dialog.showModal();
+    message.focus();
+  }
+
+  opener.addEventListener("click", open);
+  document.getElementById("feedback-close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("close", function () { opener.focus(); });
+  message.addEventListener("input", function () { showCount(); if (status.className.indexOf("bad") >= 0) say(""); });
+  contact.addEventListener("input", describe);
+  // A value the browser restores (a reload, the back button) arrives without an input event.
+  contact.addEventListener("change", describe);
+  window.addEventListener("pageshow", describe);
+  include.addEventListener("change", function () { wanted = include.checked; describe(); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = message.value.trim();
+    if (!text) { say("Please write a message first.", "bad"); message.focus(); return; }
+    if (text.length > MAX) { say("Please shorten your message to " + MAX + " characters.", "bad"); message.focus(); return; }
+    // The box, its words and the body from one decision at this moment: never beside a name or email (the number would
+    // then point at a person), never past its 15 minutes (spec 0011, section 1).
+    var withNumber = describe();
+    var body = { message: text };
+    var who = contact.value.trim();
+    if (who) body.contact = who.slice(0, 200);
+    if (version) body.version = version;
+    if (withNumber) body.installId = installId;
+    body.browser = browser;
+    body.os = os;
+    // Nothing typed while it goes can be lost: the fields wait, read-only, for the answer.
+    message.readOnly = true;
+    contact.readOnly = true;
+    send.disabled = true;
+    send.textContent = "Sending...";
+    say("");
+    // One try, at most 30 seconds including reading the answer; never sent again by itself.
+    var ctl = new AbortController(), late = false;
+    var timer = setTimeout(function () { late = true; ctl.abort(); }, 30000);
+    fetch(form.getAttribute("data-endpoint"), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", signal: ctl.signal,
+    }).then(function (res) {
+      if (res.status !== 429) return { code: res.status };
+      return res.json().then(function (j) { return { code: 429, wait: j && j.retryAfterSeconds }; }, function () { return { code: late ? -1 : 429 }; });
+    }, function () { return { code: late ? -1 : 0 }; }).then(function (r) {
+      var code = r.code;
+      clearTimeout(timer);
+      message.readOnly = false;
+      contact.readOnly = false;
+      send.disabled = false;
+      send.textContent = "Send";
+      if (code === 201) {
+        message.value = "";
+        contact.value = "";
+        showCount();
+        describe(); // the contact is gone: the box and the line say what the next message would carry
+        say("Thank you, your message was sent.", "good");
+      } else if (code === -1) {
+        say("Could not confirm whether your message was sent. Your message is still here.", "bad");
+      } else if (code === 429 && typeof r.wait === "number" && isFinite(r.wait)) {
+        // The server's one-minute limit answers 60; its daily caps answer the seconds to midnight.
+        say(r.wait <= 120 ? "Too many tries from here just now. Please wait " + (r.wait <= 60 ? "a minute" : Math.ceil(r.wait / 60) + " minutes") + " and send again." :
+          "Too many messages from here today. Please try again tomorrow.", "bad");
+      } else {
+        say("Could not send: the feedback server did not answer. Your message is still here; please try again in a while.", "bad");
+      }
+    });
+  });
+
+  // A plain #feedback is the page's own cleared address (or the button's), never new values to read.
+  window.addEventListener("hashchange", function () { if (location.hash !== "#feedback" && readVersion()) open(); });
+  if (readVersion()) open();
+})();
+</script>
+</body>
+</html>

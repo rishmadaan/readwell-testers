@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "readwell@rishmadaan": {
+      "updates": [
+        {
+          "version": "0.1.12",
+          "update_link": "https://rishmadaan.github.io/readwell-testers/readwell-0.1.12-signed.xpi"
+        }
+      ]
+    }
+  }
+}
